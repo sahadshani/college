@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystic Forest | A Culinary Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #c5a059;
+            --deep-forest: #050705;
+            --glass: rgba(10, 12, 10, 0.92);
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--deep-forest); 
+            color: #e0d5c0; 
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- STICKY ATMOSPHERE LAYER --- */
+        .fixed-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -10;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=2000') center/cover no-repeat;
+        }
+
+        .fog-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 200%; height: 100%;
+            z-index: -9;
+            background: url('https://www.transparenttextures.com/patterns/fog.png');
+            opacity: 0.15;
+            animation: drift 60s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 30px 8%; position: fixed; width: 100%; z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+        }
+        .logo { font-family: 'Cinzel'; font-size: 24px; color: var(--gold); letter-spacing: 5px; text-decoration: none; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none; color: #fff; font-size: 11px; letter-spacing: 3px;
+            text-transform: uppercase; opacity: 0.7; transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+        /* --- LAYOUT BLOCKS --- */
+        section { padding: 120px 10%; position: relative; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-tag { color: var(--gold); letter-spacing: 6px; font-size: 12px; display: block; text-align: center; margin-bottom: 15px; }
+        .section-title { text-align: center; font-family: 'Cinzel'; font-size: 32px; letter-spacing: 8px; margin-bottom: 70px; text-transform: uppercase; }
+
+        /* --- 1. HERO SECTION --- */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-family: 'Cinzel'; font-size: clamp(45px, 10vw, 90px); letter-spacing: 15px; margin: 20px 0; }
+        .hero p { font-family: 'Playfair Display'; font-style: italic; font-size: 22px; opacity: 0.8; max-width: 600px; }
+
+        /* --- 2. HERITAGE (ABOUT) SECTION --- */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-text h2 { font-family: 'Cinzel'; color: var(--gold); font-size: 28px; margin-bottom: 25px; }
+        .about-text p { font-size: 18px; line-height: 1.8; opacity: 0.8; margin-bottom: 20px; }
+        .about-image { border: 1px solid var(--gold); padding: 15px; background: rgba(255,255,255,0.03); }
+        .about-image img { width: 100%; height: 500px; object-fit: cover; }
+
+        /* --- 3. THE MENU (8 PREMIUM DISHES) --- */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .dish-card { background: var(--glass); border: 1px solid rgba(197, 160, 89, 0.1); padding: 30px; text-align: center; transition: var(--transition); }
+        .dish-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .dish-card img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 20px; border-radius: 2px; }
+        .dish-card h3 { font-family: 'Cinzel'; font-size: 16px; margin-bottom: 10px; }
+        .dish-desc { font-size: 13px; opacity: 0.6; height: 40px; margin-bottom: 15px; }
+        .price { color: var(--gold); font-family: 'Cinzel'; font-size: 20px; }
+
+        /* --- 4. RESERVATIONS & CONTACT --- */
+        .contact-reserve-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; }
+        .reserve-card { background: var(--glass); border: 1px solid var(--gold); padding: 50px; }
+        .contact-info { display: flex; flex-direction: column; gap: 40px; }
+        .info-item h4 { font-family: 'Cinzel'; color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+        
+        input, select { width: 100%; background: transparent; border: none; border-bottom: 1px solid #333; color: #fff; padding: 15px; margin-bottom: 20px; outline: none; }
+        input:focus { border-bottom-color: var(--gold); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            border: 1px solid var(--gold); padding: 15px 40px; color: var(--gold);
+            background: transparent; font-family: 'Cinzel'; cursor: pointer; transition: 0.3s;
+            text-decoration: none; display: inline-block; letter-spacing: 2px;
+        }
+        .btn-filled { background: var(--gold); color: #000; border: none; }
+        .btn:hover { background: var(--gold); color: #000; box-shadow: 0 0 20px rgba(197, 160, 89, 0.3); }
+
+        footer { padding: 60px 10%; text-align: center; border-top: 1px solid rgba(197, 160, 89, 0.1); opacity: 0.5; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-background"></div>
+    <div class="fog-overlay"></div>
+
+    <nav>
+        <a href="#home" class="logo">MYSTIC FOREST</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#heritage">Heritage</a>
+            <a href="#menu">The Menu</a>
+            <a href="#reserve">Reservation</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="#reserve" class="btn" style="padding: 10px 20px; font-size: 10px;">BOOK A TABLE</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <span class="section-tag">FORAGED • FIRED • FORGOTTEN</span>
+        <h1>MYSTIC FOREST</h1>
+        <p>A culinary ritual where nature meets fire in the heart of the woods.</p>
+        <div style="margin-top: 50px;">
+            <a href="#menu" class="btn btn-filled" style="margin-right: 20px;">VIEW MENU</a>
+            <a href="#reserve" class="btn">RESERVE NOW</a>
+        </div>
+    </section>
+
+    <section id="heritage">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span style="color:var(--gold); letter-spacing: 3px;">THE STORY</span>
+                    <h2>Heirloom Fire Cooking</h2>
+                    <p>Born from a reverence for the old ways, Mystic Forest uses only local white oak and hickory to fuel our open-fire hearths. We don't believe in shortcuts—only the patient dance of flame and smoke.</p>
+                    <p>Our ingredients are gathered daily by resident foragers, ensuring a menu that shifts with the rhythm of the forest floor.</p>
+                    <a href="#reserve" class="btn" style="margin-top: 20px;">OUR PHILOSOPHY</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?q=80&w=800" alt="Hearth Cooking">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="container">
+            <span class="section-tag">CURATED SELECTIONS</span>
+            <h2 class="section-title">The Culinary Collection</h2>
+            <div class="menu-grid">
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=400" alt="Steak">
+                    <h3>SMOKED RIBEYE</h3>
+                    <p class="dish-desc">Oak-fired with wild herb marrow butter.</p>
+                    <span class="price">$52</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?q=80&w=400" alt="Pasta">
+                    <h3>TRUFFLE RIGATONI</h3>
+                    <p class="dish-desc">Black forest truffles and aged parmesan.</p>
+                    <span class="price">$38</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=400" alt="Salmon">
+                    <h3>CEDAR SALMON</h3>
+                    <p class="dish-desc">Roasted on aromatic cedar wood planks.</p>
+                    <span class="price">$44</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=400" alt="Duck">
+                    <h3>HONEY DUCK</h3>
+                    <p class="dish-desc">Wild berry glaze and roasted roots.</p>
+                    <span class="price">$46</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=400" alt="Burrata">
+                    <h3>FOREST BURRATA</h3>
+                    <p class="dish-desc">Liquid smoke-infused cheese and pine nuts.</p>
+                    <span class="price">$24</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=400" alt="Dessert">
+                    <h3>COCOA DOME</h3>
+                    <p class="dish-desc">Molten center with foraged berry soil.</p>
+                    <span class="price">$18</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=400" alt="Drink">
+                    <h3>ELIXIR NO. 9</h3>
+                    <p class="dish-desc">Bourbon, elderberry, and charred sage.</p>
+                    <span class="price">$16</span>
+                </div>
+                <div class="dish-card">
+                    <img src="https://images.unsplash.com/photo-1601314167099-232775b3d6fd?q=80&w=400" alt="Salad">
+                    <h3>WILD ROOT SALAD</h3>
+                    <p class="dish-desc">Honey-roasted heirloom roots and goat cheese.</p>
+                    <span class="price">$22</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserve">
+        <div class="container">
+            <div class="contact-reserve-grid">
+                <div class="reserve-card">
+                    <h2 style="font-family: 'Cinzel'; margin-bottom: 30px; color: var(--gold);">BOOK A TABLE</h2>
+                    <input type="text" placeholder="Full Name">
+                    <div style="display: flex; gap: 20px;">
+                        <input type="date">
+                        <input type="number" placeholder="Guests">
+                    </div>
+                    <select>
+                        <option>Main Dining Wood</option>
+                        <option>The Lantern Terrace</option>
+                        <option>Private Fire Pit</option>
+                    </select>
+                    <button class="btn btn-filled" style="width: 100%; margin-top: 20px;">CONFIRM RESERVATION</button>
+                </div>
+                
+                <div class="contact-info" id="contact">
+                    <div class="info-item">
+                        <h4>LOCATION</h4>
+                        <p>122 Ancient Oaks Dr,<br>Silverpine Forest, CA 94101</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>HOURS</h4>
+                        <p>Tue-Thu: 5pm – 11pm<br>Fri-Sun: 12pm – 1am</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>SAY HELLO</h4>
+                        <p>+1 (555) 012-3456<br>hello@mysticforest.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>MYSTIC FOREST RESTAURANT GROUP &copy; 2026. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+</body>
+</html>
